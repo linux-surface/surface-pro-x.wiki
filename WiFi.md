@@ -45,7 +45,7 @@ systemctrl start rmtfs
 
 A tree of all firmware files required for WiFi is shown below:
 ```
-/usr/lib/firmware
+/lib/firmware
 ├── ath10k
 │  └── WCN3990
 │     └── hw1.0
