@@ -31,3 +31,18 @@ For USB support (if not built into the kernel):
 For storage (if not included automatically):
 - `uas`
 - `usb_storage`
+
+
+## UEFI Boot Entry
+
+Unfortunately, the UEFI seems to prevent direct access to EFI variables.
+Therefore, tools like `efibootmgr` cannot be used to add a new boot entry and this needs to be done manually from an EFI shell (which can, for example, be obtained from https://archlinux.org/packages/extra/any/edk2-shell/).
+From the shell, an entry can be added via
+```sh
+bcfg boot add 0 FS0:\EFI\Grub\grubx64.efi GRUB
+```
+where `0` is the entry index (zero indicating it will be added as first entry), `FS0:\EFI\Grub\grubx64.efi` is the path to the EFI executable to launch (adjust this as needed), and `GRUB` is the entry name.
+You can verify all current boot entries via
+```sh
+bcfg boot dump -v
+```
