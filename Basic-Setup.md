@@ -46,3 +46,7 @@ You can verify all current boot entries via
 ```sh
 bcfg boot dump -v
 ```
+
+_Notes:_
+You can use the `cd` and `dir` commands to navigate.
+Drives are selected with their name, e.g. by stating `FS0:` (without any command).
