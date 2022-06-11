@@ -2,7 +2,7 @@
 
 Basic installation to a USB drive should work with any recent kernel by booting it in ACPI mode, you, however, will need to specify `efi=novamap` on the kernel command line.
 
-Installation to the NVME drive requires reverting https://github.com/linux-surface/kernel/commit/8fd4391ee717569d60fa283da778f7497630c9b7 to enable NVME support in ACPI mode.
+Installation to the NVME drive requires reverting commit [`8fd4391ee717`](https://github.com/linux-surface/kernel/commit/8fd4391ee717569d60fa283da778f7497630c9b7) ("arm64: PCI: Exclude ACPI "consumer" resources from host bridge windows") to enable NVME support in ACPI mode.
 If you plan on installing to the NVME, you will therefore either need a patched installation kernel or use a bootstrap process by installing to a USB first and then moving the installation to the NVME.
 
 Note that booting in ACPI mode only provides basic support.
