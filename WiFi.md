@@ -34,10 +34,10 @@ Refer to the respective sections below for more details.
 
 Once set up and installed, services can be started via
 ```sh
-systemctrl start qrtr-ns
-systemctrl start pd-mapper
-systemctrl start tqftpserv
-systemctrl start rmtfs
+systemctl start qrtr-ns
+systemctl start pd-mapper
+systemctl start tqftpserv
+systemctl start rmtfs
 ```
 
 
