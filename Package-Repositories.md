@@ -1,7 +1,7 @@
 ## Arch Linux AArch64 Repository
 
 The repository for AArch64 Arch Linux based distributions can be found at https://pkg.surfacelinux.com/arch-aarch64/.
-This repository provides pre-built kernel and firmware packages.
+This repository provides pre-built kernel and firmware packages, uploaded to https://github.com/linux-surface/aarch64-packages/releases.
 
 Before adding this repository, you should first add the key used to sign the packages in it. You can do this by running the following commands:
 
