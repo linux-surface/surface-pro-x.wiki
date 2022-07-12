@@ -7,7 +7,10 @@ Setting up WiFi on the Surface Pro X requires two parts: First, firmware and, se
 
 ### Firmware
 
-Most firmware files can be obtained from Windows.
+Pre-built firmware packages are provided as `linux-firmware-msft-surface-pro-x` and `linux-firmware-msft-surface-pro-x-qcom` in our Arch Linux AArch64 [[Package Repository|Package Repositories]].
+Those contain all the necessary firmware for WiFi.
+
+Alternatively, most firmware files can be obtained from Windows.
 We provide a script to automatically gather and patch firmware files in https://github.com/linux-surface/aarch64-firmware.
 The inner workings of this script are explained in the respective subsections below in more detail, in case you prefer to follow these steps manually.
 In essence, you need to
