@@ -1,5 +1,29 @@
 ## Installation
 
+While installation should work with any recent ACPI-based installer (bar some features like WiFi and NVME access), a patched disk image is the easiest way to go.
+
+
+### Via Patched Arch Linux AArch64 Disk Image
+
+We provide a small helper to automatically create a patched disk image at https://github.com/linux-surface/aarch64-arch-mkimg.
+This assumes that you have access to a Linux host (preferably x86 with Docker support), from which you can run the script.
+
+First, use the `default` profile to create a bare-bones installer image, as described in the README of that repository.
+Flash the image to a USB stick and boot from that.
+Note that you will need to disable secure boot.
+Further, note that booting may seem to get stuck at two points: First, while loading the initramfs and second, shortly later while extracting it.
+Both may take some time, so be patient.
+If you encounter a black screen for longer than 20 seconds, you may need to force-reboot (this is a known issue with the display not coming back up after switching from simplefb to the GPU-based framebuffer).
+
+Once you see the login prompt, you can either login as `root`/`root` or `alarm`/`alarm`.
+From there, you can follow the basic [Arch Linux installation guide](https://wiki.archlinux.org/title/installation_guide), with the additions noted below.
+In particular, you will need to install custom kernel and patched firmware packages, set up GRUB to load the device tree and set kernel parameters (see e.g. [this](https://github.com/linux-surface/aarch64-arch-mkimg/blob/main/profiles/persistent/base/efi/EFI/Boot/grub.cfg) for an example config), and manually create a UEFI boot entry via the UEFI shell (the disk image provides one).
+For WiFi, you will need to install additional packages and set up services.
+Refer to the [[WiFi]] page for more details.
+
+
+### Via ACPI Mode
+
 Basic installation to a USB drive should work with any recent kernel by booting it in ACPI mode, you, however, will need to specify `efi=novamap` on the kernel command line.
 
 Installation to the NVME drive requires reverting commit [`8fd4391ee717`](https://github.com/torvalds/linux/commit/8fd4391ee717569d60fa283da778f7497630c9b7) ("arm64: PCI: Exclude ACPI "consumer" resources from host bridge windows") to enable NVME support in ACPI mode.
@@ -8,6 +32,18 @@ If you plan on installing to the NVME, you will therefore either need a patched 
 Note that booting in ACPI mode only provides basic support.
 This essentially means: Basic framebuffer, USB, and, if patched NVME only. Neither WiFi, the internal keyboard, touch, nor GPU acceleration will work.
 This will not change for the foreseeable future as focus is on enabling support via device trees (DT).
+
+
+## Packages
+
+Pre-built Arch Linux AArch64 kernel and firmware packages are provided in our [[Package Repository|Package Repositories]].
+The packages you need to install are:
+- `linux-surface`: Linux kernel with patches for Surface Pro X
+- `linux-surface-headers`: Linux kernel headers with patches for Surface Pro X
+- `linux-firmware-msft-surface-pro-x`: Base firmware.
+- `linux-firmware-msft-surface-pro-x-qcom`: Qualcomm-specific firmware.
+
+For WiFi, you will need to install additional (external) packages, as described in the [[WiFi]] section.
 
 
 ## Kernel Command Line Parameters
