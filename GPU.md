@@ -2,7 +2,10 @@
 
 ## Firmware
 
-The required firmware is shown below:
+Pre-built firmware packages are provided as `linux-firmware-msft-surface-pro-x` and `linux-firmware-msft-surface-pro-x-qcom` in our Arch Linux AArch64 [[Package Repository|Package Repositories]].
+Those contain all the necessary firmware for the GPU.
+
+For manual installation, the required firmware is shown below:
 ```
 /lib/firmware
 └── qcom
