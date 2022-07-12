@@ -2,7 +2,10 @@
 
 ## Firmware
 
-Bluetooth firmware only requires small modifications.
+Pre-built firmware packages are provided as `linux-firmware-msft-surface-pro-x` and `linux-firmware-msft-surface-pro-x-qcom` in our Arch Linux AArch64 [[Package Repository|Package Repositories]].
+Those contain all the necessary firmware for Bluetooth.
+
+Alternatively, Bluetooth firmware only requires small modifications.
 In particular, you will need to create symlink files as the chip ID seems to be reported incorrectly by the Bluetooth module.
 Similar to WiFi, the modifications described below are performed automatically by the script provided at https://github.com/linux-surface/aarch64-firmware.
 
