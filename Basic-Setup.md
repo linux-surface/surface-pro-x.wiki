@@ -17,7 +17,7 @@ If you encounter a black screen for longer than 20 seconds, you may need to forc
 
 Once you see the login prompt, you can either login as `root`/`root` or `alarm`/`alarm`.
 From there, you can follow the basic [Arch Linux installation guide](https://wiki.archlinux.org/title/installation_guide), with the additions noted below.
-In particular, you will need to install custom kernel and patched firmware packages, set up GRUB to load the device tree and set kernel parameters (see e.g. [this](https://github.com/linux-surface/aarch64-arch-mkimg/blob/main/profiles/persistent/base/efi/EFI/Boot/grub.cfg) for an example config), and manually create a UEFI boot entry via the UEFI shell (the disk image provides one).
+In particular, you will need to install custom kernel and patched firmware packages, set up GRUB to load the device tree and set kernel parameters (see e.g. [this](https://github.com/linux-surface/aarch64-arch-mkimg/blob/main/profiles/persistent/base/efi/EFI/Boot/grub.cfg) for an example config), and manually create a UEFI boot entry via efibootmgr.
 For WiFi, you will need to install additional packages and set up services.
 Refer to the [[WiFi]] page for more details.
 
@@ -69,10 +69,17 @@ For storage (if not included automatically):
 - `usb_storage`
 
 
-## UEFI Boot Entry
+## Manual UEFI Boot Entry
 
-Unfortunately, the UEFI seems to prevent direct access to EFI variables.
-Therefore, tools like `efibootmgr` cannot be used to add a new boot entry and this needs to be done manually from an EFI shell (which can, for example, be obtained from https://archlinux.org/packages/extra/any/edk2-shell/).
+The `efibootmgr` tool can (as of v5.19-rc7) be used to create boot entries manually.
+See various documentation online on how to use it.
+In case it fails, make sure you have `efivarfs` mounted, e.g. via `mount -l`.
+You can mount `efivarfs` via
+```
+mount -t efivarfs none none /sys/firmware/efi/efivars
+```
+
+Alternatively, a new boot entry can be added manually from an EFI shell (which can, for example, be obtained from https://archlinux.org/packages/extra/any/edk2-shell/).
 From the shell, an entry can be added via
 ```sh
 bcfg boot add 0 FS0:\EFI\Grub\grubx64.efi GRUB
