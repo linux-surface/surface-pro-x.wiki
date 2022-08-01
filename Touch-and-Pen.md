@@ -5,7 +5,7 @@ For multi-touch and pen support, you will have to install [IPTSd](https://github
 For Arch Linux, refer to the instructions below.
 For other distributions, see the README.md file of IPTSd.
 
-For the pen, you might need to set `IPTS_DFT_BUTTON_MIN_MAG = 4000` in `src/daemon/dft.cpp` if you experience any issues with spurious button presses being detected.
+For the pen, you might need to set `dft_button_min_mag = 4000` in `src/daemon/config.hpp` if you experience any issues with spurious button presses being detected.
 
 ### Arch Linux
 
