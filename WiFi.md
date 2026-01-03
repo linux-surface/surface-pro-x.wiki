@@ -30,7 +30,7 @@ The required user-space services are:
 - TFTP Server for Qualcom IPC ([`tqftpserv`](https://github.com/andersson/tqftpserv.git))
 - Remote File System Service ([`rmtfs`](https://github.com/andersson/rmtfs.git))
 
-For Arch Linux, packages are available in the AUR (using these names).
+For Arch Linux, packages are available in the AUR (using these names) or at https://github.com/linux-surface/aarch64-packages.
 Note that due to a currently missing driver (issue [#2](https://github.com/linux-surface/surface-pro-x/issues/2)), you will need to edit the `rmtfs.service` file, pointing it to dummy files instead of the (currently inaccessible) EFS partitions.
 We again provide a package (`rmtfs-dummy`) for Arch Linux at https://github.com/linux-surface/aarch64-packages that replaces the standard `rmtfs` package.
 Refer to the respective sections below for more details.
